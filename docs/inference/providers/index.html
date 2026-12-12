@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Inference providers · Molon Lab AI</title>
-  <meta name="description" content="Find OpenAI-compatible chat APIs by model, payment method and prompt handling. Compare published token prices and account requirements.">
+  <meta name="description" content="Find OpenAI-compatible chat APIs by model, variant, payment method and prompt handling. Compare published token prices and account requirements.">
   <link rel="stylesheet" href="providers.css">
   <script src="providers.js" defer></script>
 </head>
@@ -24,8 +24,15 @@
     </div>
     <p class="access-note">Use an API key linked to your account or pay directly from your wallet with x402. Depending on the provider, you can prepay for credits or pay per request.</p>
     <form id="filters" role="search">
-      <input type="search" id="query" aria-label="Search by provider or model" autocomplete="off"
-             placeholder="find a provider or model, e.g. gpt-oss-120b">
+      <input type="search" id="query" aria-label="Search by provider, model or label" autocomplete="off"
+             placeholder="find a provider, model or label">
+      <select id="variant" aria-label="Model variant">
+        <option value="">all variants</option>
+        <option value="uncensored">uncensored</option>
+        <option value="abliterated">abliterated</option>
+        <option value="either">either label</option>
+        <option value="unlabeled">unlabeled</option>
+      </select>
       <select id="access" aria-label="Access method">
         <option value="">all access methods</option>
         <option value="wallet">no account · wallet</option>
@@ -47,8 +54,9 @@
       <details class="method">
         <summary>how to read this list</summary>
         <p>Search runs in this browser. The directory loads one local snapshot and makes no calls to providers. Select a provider to see its base URL, model IDs, limits and sources.</p>
+        <p>“Uncensored” and “abliterated” come from model IDs, catalog categories or provider descriptions. A model can have both labels. Choose “either label” to see all tagged listings. “Unlabeled” means we found neither label. Actual behavior can vary by route.</p>
         <p>Each entry describes one access method. A free route may require a key. Wallet routes need x402 support in your client. A wallet address can link payments, even without an account.</p>
-        <p>We requested each model list without credentials. A 200 means the catalog responded. For 401 responses we used examples from the docs. We did not send prompts, test payments, measure uptime or audit privacy claims.</p>
+        <p>We requested each model list without credentials. A 200 means the catalog responded. We supplement some lists with linked model pages. For 401 responses we used published examples and pricing. We did not send prompts, test payments, measure uptime or audit privacy claims.</p>
         <p>Prompt handling comes from the providers. Features can depend on the model, client and route. Hardware attestation lets a client check the computing environment. Zero data retention (ZDR) concerns storage after processing.</p>
         <p>Prices are published USD per million input and output tokens. A dash means no comparable price. Rates can change with routing, caching and minimum charges. Check the quote before paying.</p>
       </details>
@@ -66,7 +74,7 @@
         <span class="identity"><strong></strong><small class="count"></small></span>
         <span class="access"><span></span><small></small></span>
         <span class="handling"></span>
-        <span class="example"><code></code><small></small></span>
+        <span class="example"><code></code><small></small><span class="variants"></span></span>
       </summary>
       <div class="expanded">
         <div class="facts">

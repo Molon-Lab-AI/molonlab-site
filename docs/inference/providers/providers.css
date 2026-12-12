@@ -38,7 +38,7 @@ a:hover, button:hover:enabled, .method summary:hover, .provider summary:hover st
 h1 { margin: 0; font-size: clamp(14px, 2vw, 22px); letter-spacing: .025em; line-height: 1.15; font-weight: 400; text-transform: uppercase; }
 .access-note { margin: 0 0 18px; color: var(--muted); }
 .intro span, small, .context, .headings, .labels, .check, .pagination { font-size: 13px; color: var(--muted); }
-form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; }
+form { display: grid; grid-template-columns: 1.8fr 0.85fr 1fr 1fr auto; gap: 10px; }
 button, select, input { font: inherit; color: inherit; text-transform: inherit; }
 button { padding: 0; background: transparent; border: 0; }
 button:disabled { color: #74777a; cursor: default; }
@@ -73,6 +73,7 @@ input::placeholder { color: var(--muted); }
 strong { font-weight: 400; font-size: 15px; }
 small { display: block; margin-top: 5px; }
 .handling, .expanded, .example { font-size: 13px; }
+.variants { color: var(--muted); }
 code, .model-row, .example small { font: 12px/1.6 var(--mono); }
 .expanded {
   padding: 18px;
@@ -87,9 +88,12 @@ code, .model-row, .example small { font: 12px/1.6 var(--mono); }
 .endpoint { flex-wrap: wrap; gap: 8px; }
 .endpoint button { padding: 6px 9px; }
 .links { flex-wrap: wrap; justify-content: start; gap: 8px 16px; }
-.links a { text-decoration: underline; text-underline-offset: 3px; }
+.links a, .model-row a { text-decoration: underline; text-underline-offset: 3px; }
 .model-row { display: grid; grid-template-columns: minmax(0,1fr) 8.5ch 8.5ch; gap: 10px; padding: 6px 0; text-align: right; }
 .model-row > :first-child { text-align: left; overflow-wrap: anywhere; }
+.model-row button { text-align: left; overflow-wrap: anywhere; }
+.model-row small { margin: 0; font: 12px/1.5 Arial, sans-serif; }
+.model-row a { display: inline-block; }
 .labels { padding-top: 0; }
 .models .model-row { border-top: 1px solid var(--line); }
 .pagination { padding-top: 8px; }
@@ -105,6 +109,8 @@ code, .model-row, .example small { font: 12px/1.6 var(--mono); }
   border-radius: 6px;
 }
 @media (max-width: 950px) {
+  form { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+  form input { grid-column: 1 / -1; }
   .columns { gap: 14px; grid-template-columns: 1fr 1fr 2fr 1.4fr; }
   .expanded { grid-template-columns: 1fr 1fr; gap: 16px; }
 }
@@ -112,8 +118,7 @@ code, .model-row, .example small { font: 12px/1.6 var(--mono); }
   header { font-size: 13px; }
   header, nav { flex-wrap: wrap; gap: 8px 14px; }
   .intro { gap: 6px; margin: 26px 0 10px; }
-  form { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 7px; }
-  form input { grid-column: 1 / -1; }
+  form { grid-template-columns: 1fr 1fr; gap: 7px; }
   input, select { font-size: 16px; padding: 10px 6px; }
   .context { display: block; }
   .method[open] { width: 100%; }
@@ -127,7 +132,6 @@ code, .model-row, .example small { font: 12px/1.6 var(--mono); }
   .model-row { grid-template-columns: minmax(0, 1fr) 8ch 8ch; gap: 5px; }
   .pagination button { padding: 8px; }
 }
-@media (max-width: 520px) {
-  form { grid-template-columns: 1fr 1fr; }
-  form button { grid-column: 1 / -1; padding: 6px; }
+@media (max-width: 380px) {
+  form { grid-template-columns: 1fr; }
 }

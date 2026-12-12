@@ -1,7 +1,9 @@
 const filters = document.querySelector('#filters');
 const query = document.querySelector('#query');
+const variant = document.querySelector('#variant');
 const access = document.querySelector('#access');
 const feature = document.querySelector('#feature');
+const selectors = [variant, access, feature];
 const results = document.querySelector('#providers');
 const statusLine = document.querySelector('#status');
 const feedback = document.querySelector('#feedback');
@@ -38,7 +40,23 @@ function modelRow(model) {
   button.textContent = model.id;
   button.title = 'Copy ' + model.id;
   button.addEventListener('click', () => copy(model.id, 'model id'));
-  row.append(button);
+  const name = document.createElement('div');
+  name.append(button);
+  if (model.labels || model.sourceUrl) {
+    const note = document.createElement('small');
+    if (model.labels) note.append(model.labels.join(' · ') + ' — ');
+    const source = model.labelSource || (model.sourceUrl ? 'model page' : 'model ID');
+    if (model.sourceUrl) {
+      const link = document.createElement('a');
+      link.href = model.sourceUrl;
+      link.textContent = source + ' ↗';
+      note.append(link);
+    } else {
+      note.append(source);
+    }
+    name.append(note);
+  }
+  row.append(name);
   for (const rate of [model.input, model.output]) {
     const cell = document.createElement('span');
     cell.textContent = price(rate);
@@ -78,17 +96,19 @@ function providerEntry(provider, models) {
   if (provider.streaming === true) attributes.push('streaming');
   if (provider.streaming === false) attributes.push('non-streaming');
   if (provider.streaming === null) attributes.push('streaming unknown');
+  if (provider.accessNote) attributes.push(provider.accessNote);
   set('.access small', attributes.join(' · '));
   set('.handling', provider.handling);
   const example = models[0];
   set('.example code', example.id);
   set('.example small', price(example.input) + ' / ' + price(example.output));
+  set('.variants', (example.labels || []).join(' · '));
   set('.endpoint code', provider.baseUrl);
   entry.querySelector('.endpoint button').onclick = () => copy(provider.baseUrl, 'base url');
   set('.terms', provider.terms);
   set('.price-note', provider.priceNote);
   set('.check', fromDocs
-    ? 'Model list required credentials (401). Examples from the docs.'
+    ? 'Model list required credentials (401). Examples from published provider materials.'
     : 'Model list responded (200). This snapshot covers selected chat models.');
 
   const links = { 'API docs': provider.docs, 'privacy details': provider.privacySource, ...provider.links };
@@ -110,6 +130,13 @@ function matchesFilters(provider) {
   return !feature.value || provider.features.includes(feature.value);
 }
 
+function matchesVariant(labels) {
+  if (!variant.value) return true;
+  if (variant.value === 'either') return labels.length > 0;
+  if (variant.value === 'unlabeled') return labels.length === 0;
+  return labels.includes(variant.value);
+}
+
 function render() {
   const terms = query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
   const entries = [];
@@ -117,12 +144,14 @@ function render() {
   for (const provider of providers) {
     if (!matchesFilters(provider)) continue;
     const fields = [provider.name, provider.access, ...provider.networks, ...provider.features].map(normalize);
-    // Every remaining term must occur in the same model ID.
+    // Remaining terms must match the same model's ID or labels.
     const modelTerms = terms.filter(term => !fields.some(field => field.includes(term)));
     const models = provider.models.filter(model => {
       if (feature.value === 'free route' && !model.freeRoute) return false;
+      const labels = model.labels || [];
+      if (!matchesVariant(labels)) return false;
       const id = normalize(model.id);
-      return modelTerms.every(term => id.includes(term));
+      return modelTerms.every(term => id.includes(term) || labels.some(label => label.includes(term)));
     });
     if (!models.length) continue;
     total += models.length;
@@ -139,7 +168,7 @@ function render() {
 
 function restoreFilters() {
   const params = new URLSearchParams(location.hash.slice(1));
-  for (const control of [access, feature]) {
+  for (const control of selectors) {
     const value = params.get(control.id);
     control.value = [...control.options].some(option => option.value === value) ? value : '';
   }
@@ -160,8 +189,9 @@ async function load() {
 function update() {
   const params = new URLSearchParams();
   if (query.value) params.set('q', query.value);
-  if (access.value) params.set('access', access.value);
-  if (feature.value) params.set('feature', feature.value);
+  for (const control of selectors) {
+    if (control.value) params.set(control.id, control.value);
+  }
   // Fragment filters stay in the browser, including when sharing a filtered link.
   history.replaceState(null, '', location.pathname + (params.size ? '#' + params : ''));
   render();

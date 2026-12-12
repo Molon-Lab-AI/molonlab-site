@@ -4,6 +4,63 @@
   "check": "GET modelsUrl without credentials. A 401 means the listed examples came from the linked documentation. Chat generation, billing and privacy claims were not tested.",
   "providers": [
     {
+      "name": "Abliteration.ai",
+      "baseUrl": "https://api.abliteration.ai/v1",
+      "modelsUrl": "https://api.abliteration.ai/v1/models",
+      "modelsHttpStatus": 401,
+      "docs": "https://abliteration.ai/docs",
+      "privacySource": "https://abliteration.ai/privacy-policy",
+      "access": "API key",
+      "streaming": true,
+      "handling": "Abliteration says it does not store prompt or output content by default. Organizations can configure their own policy gateway logs.",
+      "terms": "Use an Abliteration API key with pay-as-you-go billing or a monthly plan.",
+      "priceNote": "Published per-token rates before plan discounts. Cached input has a separate rate.",
+      "example": "abliterated-model",
+      "features": [],
+      "networks": [],
+      "links": {
+        "pricing": "https://abliteration.ai/pricing",
+        "model guide": "https://abliteration.ai/uncensored-llm-api"
+      },
+      "models": [
+        {
+          "id": "abliterated-model",
+          "input": 1,
+          "output": 3,
+          "sourceUrl": "https://abliteration.ai/uncensored-llm-api",
+          "labelSource": "model ID and guide",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
+        },
+        {
+          "id": "abliterated-model-large",
+          "input": 3,
+          "output": 5,
+          "labels": [
+            "abliterated"
+          ]
+        },
+        {
+          "id": "abliterated-model-large-flash",
+          "input": 1,
+          "output": 2,
+          "labels": [
+            "abliterated"
+          ]
+        },
+        {
+          "id": "abliterated-model-large-v2",
+          "input": 3,
+          "output": 5,
+          "labels": [
+            "abliterated"
+          ]
+        }
+      ]
+    },
+    {
       "name": "co/core",
       "baseUrl": "https://cocore.dev/api/v1",
       "modelsUrl": "https://cocore.dev/api/v1/models",
@@ -135,12 +192,18 @@
         {
           "id": "abliteration-ai/abliteration-abliterated-model-large-flash",
           "input": 1.056159,
-          "output": 2.112318
+          "output": 2.112318,
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "abliteration-ai/abliteration-abliterated-model-large-v2",
           "input": null,
-          "output": null
+          "output": null,
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "aion-labs/aion-2.0",
@@ -295,7 +358,10 @@
         {
           "id": "deepseek/deepseek-v4-1-flash-1017-uncensored",
           "input": 0.541101,
-          "output": 2.164403
+          "output": 2.164403,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4-flash",
@@ -345,12 +411,18 @@
         {
           "id": "deepseek/deepseek-v4.1-flash-abliterated",
           "input": 0.567544,
-          "output": 2.608053
+          "output": 2.608053,
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-uncensored",
           "input": 0.504325,
-          "output": 2.017299
+          "output": 2.017299,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/e2ee-deepseek-v4-flash",
@@ -375,7 +447,10 @@
         {
           "id": "google/e2ee-gemma-4-26b-a4b-uncensored-p",
           "input": null,
-          "output": null
+          "output": null,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "google/gemini-2.5-flash",
@@ -985,7 +1060,10 @@
         {
           "id": "qwen/e2ee-qwen3-6-35b-a3b-uncensored-p",
           "input": null,
-          "output": null
+          "output": null,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "qwen/qwen-3-8-27b",
@@ -1110,7 +1188,10 @@
         {
           "id": "qwen/qwen3.6-plus-uncensored",
           "input": 0.704601,
-          "output": 4.227604
+          "output": 4.227604,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "qwen/qwen3.7-flash",
@@ -1230,17 +1311,26 @@
         {
           "id": "venice/uncensored",
           "input": null,
-          "output": null
+          "output": null,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "venice/uncensored-1.2",
           "input": null,
-          "output": null
+          "output": null,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "venice/uncensored-role-play",
           "input": null,
-          "output": null
+          "output": null,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "writer/palmyra-vision-7b",
@@ -1375,7 +1465,10 @@
         {
           "id": "z-ai/glm-5.3-abliterated",
           "input": null,
-          "output": null
+          "output": null,
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "z-ai/glm-5.3-flash",
@@ -1385,12 +1478,18 @@
         {
           "id": "z-ai/glm-5.3-flash-abliterated",
           "input": 0.812441,
-          "output": 2.708137
+          "output": 2.708137,
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "z-ai/glm-5.3-flash-uncensored",
           "input": 0.16219,
-          "output": 0.540633
+          "output": 0.540633,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "z-ai/glm-5.3-flashx",
@@ -1410,7 +1509,10 @@
         {
           "id": "z-ai/glm-5.3-uncensored",
           "input": null,
-          "output": null
+          "output": null,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "z-ai/glm-5.4",
@@ -1534,22 +1636,42 @@
         {
           "id": "abliteration-ai/abliterated-model",
           "input": 1.0,
-          "output": 3.0
+          "output": 3.0,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "abliteration-ai/abliterated-model-large",
           "input": 3.0,
-          "output": 5.0
+          "output": 5.0,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "abliteration-ai/abliterated-model-large-flash",
           "input": 1.0,
-          "output": 2.0
+          "output": 2.0,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "abliteration-ai/abliterated-model-large-v2",
           "input": 3.0,
-          "output": 5.0
+          "output": 5.0,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "aion-labs/aion-2.0",
@@ -1579,7 +1701,11 @@
         {
           "id": "aion-labs/aion-rp-llama-3.1-8b",
           "input": 0.8,
-          "output": 1.6
+          "output": 1.6,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "aisingapore/gemma-sea-lion-v4-27b-it",
@@ -1799,12 +1925,18 @@
         {
           "id": "astorias/kimi-k3.1-pro-uncensored",
           "input": 2.6,
-          "output": 12.5
+          "output": 12.5,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "astorias/kimi-k3.1-pro-uncensored:non-zdr",
           "input": 1.8,
-          "output": 12.0
+          "output": 12.0,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "baidu/ernie-5.5-flash-preview",
@@ -1864,7 +1996,12 @@
         {
           "id": "dealignai/qwen4-35b-a3b-abliterated",
           "input": 0.05,
-          "output": 0.16
+          "output": 0.16,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek-ai/DeepSeek-R1-0528",
@@ -1994,12 +2131,18 @@
         {
           "id": "deepseek/deepseek-v4.1-flash-0910-uncensored",
           "input": 0.33,
-          "output": 1.32
+          "output": 1.32,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-0910-uncensored:thinking",
           "input": 0.33,
-          "output": 1.32
+          "output": 1.32,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -2009,22 +2152,38 @@
         {
           "id": "deepseek/deepseek-v4.1-flash-1017-abliterated",
           "input": 0.375,
-          "output": 1.5
+          "output": 1.5,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-1017-abliterated:thinking",
           "input": 0.375,
-          "output": 1.5
+          "output": 1.5,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-1017-uncensored",
           "input": 0.33,
-          "output": 1.32
+          "output": 1.32,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-1017-uncensored:thinking",
           "input": 0.33,
-          "output": 1.32
+          "output": 1.32,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-1017:thinking",
@@ -2034,17 +2193,28 @@
         {
           "id": "deepseek/deepseek-v4.1-flash-abliterated",
           "input": 0.297,
-          "output": 1.045
+          "output": 1.045,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-uncensored",
           "input": 0.33,
-          "output": 1.32
+          "output": 1.32,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-uncensored:thinking",
           "input": 0.33,
-          "output": 1.32
+          "output": 1.32,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek/deepseek-v4.1-flash:thinking",
@@ -2104,7 +2274,12 @@
         {
           "id": "failspy/Meta-Llama-3-70B-Instruct-abliterated-v3.5",
           "input": 0.7,
-          "output": 0.7
+          "output": 0.7,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "fastgpt",
@@ -2159,7 +2334,11 @@
         {
           "id": "gemma-4-26b-a4b-it-chimeraxheretic",
           "input": 0.12,
-          "output": 0.38
+          "output": 0.38,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "gemma-4-26b-a4b-it-darksoul",
@@ -2224,7 +2403,11 @@
         {
           "id": "Gemma-4-31B-Cognitive-Unshackled",
           "input": 0.306,
-          "output": 0.306
+          "output": 0.306,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "Gemma-4-31B-Dark-Gemistry",
@@ -2249,7 +2432,10 @@
         {
           "id": "Gemma-4-31B-Gembrain-uncensored-heretic",
           "input": 0.306,
-          "output": 0.306
+          "output": 0.306,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "Gemma-4-31B-Gembrain-X-Core",
@@ -2334,7 +2520,11 @@
         {
           "id": "Gemma-4-31B-SDFT-Heretic-RP",
           "input": 0.306,
-          "output": 0.306
+          "output": 0.306,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "Gemma-4-31B-StyleTune",
@@ -2344,7 +2534,11 @@
         {
           "id": "GLM-4.6-Derestricted-v5",
           "input": 0.4,
-          "output": 1.5
+          "output": 1.5,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "google/diffusiongemma",
@@ -2489,12 +2683,19 @@
         {
           "id": "heabsy/cyberheabsy",
           "input": 1.5,
-          "output": 4.5
+          "output": 4.5,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "heabsy/qwen3.8-27b-uncensored-fast",
           "input": 1.0,
-          "output": 3.0
+          "output": 3.0,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "hemmingway/hemmingway-1",
@@ -2534,22 +2735,42 @@
         {
           "id": "huihui-ai/DeepSeek-R1-Distill-Llama-70B-abliterated",
           "input": 0.7,
-          "output": 0.7
+          "output": 0.7,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "huihui-ai/DeepSeek-R1-Distill-Qwen-32B-abliterated",
           "input": 1.4,
-          "output": 1.4
+          "output": 1.4,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "huihui-ai/Llama-3.3-70B-Instruct-abliterated",
           "input": 0.7,
-          "output": 0.7
+          "output": 0.7,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "huihui-ai/Qwen2.5-32B-Instruct-abliterated",
           "input": 0.7,
-          "output": 0.7
+          "output": 0.7,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "hyperresearch/ousia-1",
@@ -2629,7 +2850,12 @@
         {
           "id": "jcartu/deepseek-v4.1-flash-1017-abliterated-lossless-csf",
           "input": 0.315,
-          "output": 1.05
+          "output": 1.05,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "kitani/clover-2",
@@ -2674,27 +2900,52 @@
         {
           "id": "lyber/deepseek-v4.1-flash-1017-abliterated",
           "input": 0.29,
-          "output": 0.99
+          "output": 0.99,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "lyber/ergo-abliterated",
           "input": 1.1,
-          "output": 3.33
+          "output": 3.33,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "lyber/kimi-k3.1-pro-abliterated",
           "input": 4.0,
-          "output": 15.0
+          "output": 15.0,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "lyber/ling-3.1-flash-abliterated",
           "input": 0.29,
-          "output": 0.99
+          "output": 0.99,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "lyber/ling-3.2-flash-abliterated",
           "input": 0.232,
-          "output": 0.792
+          "output": 0.792,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "meganova-ai/manta-flash-1.0",
@@ -2974,7 +3225,12 @@
         {
           "id": "mlabonne/NeuralDaredevil-8B-abliterated",
           "input": 0.44,
-          "output": 0.44
+          "output": 0.44,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "moondream/moondream3-preview",
@@ -3074,7 +3330,11 @@
         {
           "id": "nodecode/cyber-v1",
           "input": 0.33,
-          "output": 1.32
+          "output": 1.32,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "nothingiisreal/L3.1-70B-Celeste-V0.1-BF16",
@@ -3534,12 +3794,20 @@
         {
           "id": "pqhaz/DeepSeek-V4.1-Flash-1017-heretic",
           "input": 0.198,
-          "output": 0.792
+          "output": 0.792,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "pqhaz/DeepSeek-V4.1-Flash-1017-heretic:thinking",
           "input": 0.198,
-          "output": 0.792
+          "output": 0.792,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "prism-ml/ternary-bonsai-2-27b",
@@ -3854,12 +4122,18 @@
         {
           "id": "qwen/qwen3.8-27b-uncensored",
           "input": 1.0,
-          "output": 3.0
+          "output": 3.0,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "qwen/qwen3.8-27b-uncensored:thinking",
           "input": 1.0,
-          "output": 3.0
+          "output": 3.0,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "qwen/qwen3.8-27b:thinking",
@@ -3904,12 +4178,20 @@
         {
           "id": "qwen/qwen4-35b-a3b-abliterated",
           "input": 0.2,
-          "output": 1.2
+          "output": 1.2,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "qwen/qwen4-35b-a3b-uncensored",
           "input": 0.1,
-          "output": 0.6
+          "output": 0.6,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "qwen/qwen4-max",
@@ -3929,12 +4211,20 @@
         {
           "id": "Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-Derestricted",
           "input": 0.306,
-          "output": 0.306
+          "output": 0.306,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-Derestricted-Lite",
           "input": 0.306,
-          "output": 0.306
+          "output": 0.306,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "radixark/daisyrose-27b",
@@ -3979,22 +4269,36 @@
         {
           "id": "routerhub/gemma-4-26b-uncensored",
           "input": 0.19,
-          "output": 0.88
+          "output": 0.88,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "routerhub/glm-5.3-flash-uncensored-roleplay",
           "input": 0.3,
-          "output": 1.0
+          "output": 1.0,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "routerhub/qwen4-abliterated",
           "input": 0.25,
-          "output": 1.5
+          "output": 1.5,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "routerhub/qwen4-uncensored-roleplay",
           "input": 0.25,
-          "output": 1.5
+          "output": 1.5,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "sakana/fugu-max",
@@ -4039,7 +4343,11 @@
         {
           "id": "soob3123/GrayLine-Qwen3-8B",
           "input": 0.3,
-          "output": 0.3
+          "output": 0.3,
+          "labelSource": "catalog category",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "soob3123/Veiled-Calla-12B",
@@ -4109,7 +4417,10 @@
         {
           "id": "TEE/deepseek-v4.1-flash-1017-uncensored",
           "input": 0.35,
-          "output": 1.4
+          "output": 1.4,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "TEE/ergo-1.0",
@@ -4119,7 +4430,10 @@
         {
           "id": "TEE/gemma-4-26b-a4b-uncensored",
           "input": 0.15,
-          "output": 0.7
+          "output": 0.7,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "TEE/gemma-4-31b-it",
@@ -4159,7 +4473,10 @@
         {
           "id": "TEE/glm-5.3-uncensored",
           "input": 1.4,
-          "output": 4.4
+          "output": 4.4,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "TEE/gpt-oss-120b",
@@ -4204,12 +4521,18 @@
         {
           "id": "TEE/qwen3.8-27b-uncensored-fp8",
           "input": 0.06,
-          "output": 1.5
+          "output": 1.5,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "TEE/qwen4-35b-a3b-uncensored",
           "input": 0.06,
-          "output": 0.36
+          "output": 0.36,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "tencent/hy3",
@@ -4314,7 +4637,10 @@
         {
           "id": "venice-uncensored",
           "input": 0.4,
-          "output": 1.8
+          "output": 1.8,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "x-ai/grok-4.20",
@@ -4369,17 +4695,28 @@
         {
           "id": "xiaomi/mimo-v2.6-flash-abliterated",
           "input": 0.5,
-          "output": 1.5
+          "output": 1.5,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "xiaomi/mimo-v2.6-flash-uncensored",
           "input": 0.5,
-          "output": 1.5
+          "output": 1.5,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "xiaomi/mimo-v2.6-flash-uncensored:thinking",
           "input": 0.5,
-          "output": 1.5
+          "output": 1.5,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "xiaomi/mimo-v2.6-pro",
@@ -4394,12 +4731,20 @@
         {
           "id": "xtools-at/deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
           "input": 0.28,
-          "output": 0.28
+          "output": 0.28,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "yetalabs/kimi-k3.1-pro-abliterated",
           "input": 1.4,
-          "output": 2.8
+          "output": 2.8,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "z-ai/glm-4.5",
@@ -4544,7 +4889,12 @@
         {
           "id": "z-ai/glm-5.3-abliterated",
           "input": 0.429,
-          "output": 1.452
+          "output": 1.452,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "z-ai/glm-5.3-flash",
@@ -4554,7 +4904,12 @@
         {
           "id": "z-ai/glm-5.3-flash-abliterated",
           "input": 0.242,
-          "output": 0.88
+          "output": 0.88,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "z-ai/glm-5.3-flash-apex",
@@ -4564,7 +4919,12 @@
         {
           "id": "z-ai/glm-5.3-flash-apex-abliterated",
           "input": 0.15,
-          "output": 0.5
+          "output": 0.5,
+          "labelSource": "model ID and category",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ]
         },
         {
           "id": "z-ai/glm-5.3-flash-cybersecurity",
@@ -4574,7 +4934,10 @@
         {
           "id": "z-ai/glm-5.3-flash-uncensored",
           "input": 0.2,
-          "output": 0.8
+          "output": 0.8,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "z-ai/glm-5.3-flashx-legal",
@@ -4584,7 +4947,10 @@
         {
           "id": "z-ai/glm-5.3-uncensored",
           "input": 0.55,
-          "output": 1.4
+          "output": 1.4,
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "z-ai/glm-5.3:thinking",
@@ -4722,7 +5088,10 @@
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated",
           "input": 0.3,
-          "output": 1.2
+          "output": 1.2,
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "deepseek/deepseek-v3.2",
@@ -4897,7 +5266,10 @@
         {
           "id": "Qwen/Qwen3.8-27B-abliterated",
           "input": 0.04,
-          "output": 1.35
+          "output": 1.35,
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "x-ai/grok-4.6",
@@ -6788,6 +7160,881 @@
       ]
     },
     {
+      "name": "OrcaRouter",
+      "baseUrl": "https://api.orcarouter.ai/v1",
+      "modelsUrl": "https://api.orcarouter.ai/v1/models",
+      "modelsHttpStatus": 200,
+      "docs": "https://docs.orcarouter.ai/api-reference/chat/create-a-chat-completion",
+      "privacySource": "https://www.orcarouter.ai/privacy.html",
+      "access": "API key",
+      "streaming": true,
+      "accessNote": "OrcaCyber requires approval",
+      "handling": "OrcaRouter says it discards prompts and outputs and keeps metadata including IP addresses. Check workspace logging and upstream retention policies.",
+      "terms": "Use an OrcaRouter API key. OrcaCyber models require workspace approval. The public API omitted these models, so we included them from the linked catalog pages.",
+      "priceNote": "Rates come from the public API and the linked model pages for OrcaCyber.",
+      "example": "orca/orcacyber-glm-5.3-flash",
+      "features": [],
+      "networks": [],
+      "links": {
+        "web catalog": "https://www.orcarouter.ai/models",
+        "access requirements": "https://docs.orcarouter.ai/getting-started/cyber-models"
+      },
+      "models": [
+        {
+          "id": "orca/orcacyber-glm-5.3-flash",
+          "input": 0.8,
+          "output": 1.6,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-glm-5.3-flash",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-ergo-1.0",
+          "input": 1.5,
+          "output": 4.5,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-ergo-1.0"
+        },
+        {
+          "id": "orca/orcacyber-flash-1.0",
+          "input": 0.8,
+          "output": 1.6,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-flash-1.0",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-glm-5.3",
+          "input": 3.0,
+          "output": 5.0,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-glm-5.3",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-hy4",
+          "input": 0.8,
+          "output": 1.6,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-hy4",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-hy4-flash",
+          "input": 0.07,
+          "output": 0.28,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-hy4-flash",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-inkling-2-mini",
+          "input": 0.2,
+          "output": 0.5,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-inkling-2-mini",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-k3.1-pro",
+          "input": 2.0,
+          "output": 5.0,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-k3.1-pro",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-ling-3.2-flash",
+          "input": 0.6,
+          "output": 1.8,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-ling-3.2-flash",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-mimo-flash",
+          "input": 0.8,
+          "output": 1.6,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-mimo-flash",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-minimax-m3.1-flash",
+          "input": 0.8,
+          "output": 1.6,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-minimax-m3.1-flash",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-qwen3.8-flash-next",
+          "input": 0.8,
+          "output": 1.6,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-qwen3.8-flash-next",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-qwen4-35b-a3b",
+          "input": 0.18,
+          "output": 1.08,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-qwen4-35b-a3b",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-step-5-preview",
+          "input": 2.0,
+          "output": 5.4,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-step-5-preview",
+          "labels": [
+            "abliterated",
+            "uncensored"
+          ],
+          "labelSource": "model page"
+        },
+        {
+          "id": "orca/orcacyber-ultra-1.0",
+          "input": 5.0,
+          "output": 10.0,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-ultra-1.0"
+        },
+        {
+          "id": "orca/orcacyber-zero-1.0",
+          "input": 3.0,
+          "output": 7.5,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-zero-1.0"
+        },
+        {
+          "id": "orca/orcacyber-zero-1.5",
+          "input": 3.0,
+          "output": 7.5,
+          "sourceUrl": "https://www.orcarouter.ai/models/orca/orcacyber-zero-1.5"
+        },
+        {
+          "id": "amazon/ergo-1.0",
+          "input": 1.0,
+          "output": 3.0
+        },
+        {
+          "id": "anthropic/claude-fable-5",
+          "input": 10.0,
+          "output": 50.0
+        },
+        {
+          "id": "anthropic/claude-fable-5.1",
+          "input": 10.0,
+          "output": 50.0
+        },
+        {
+          "id": "anthropic/claude-fable-5.2",
+          "input": 8.0,
+          "output": 40.0
+        },
+        {
+          "id": "anthropic/claude-haiku-4.5",
+          "input": 1.0,
+          "output": 5.0
+        },
+        {
+          "id": "anthropic/claude-opus-4.5",
+          "input": 5.0,
+          "output": 25.0
+        },
+        {
+          "id": "anthropic/claude-opus-4.6",
+          "input": 5.0,
+          "output": 25.0
+        },
+        {
+          "id": "anthropic/claude-opus-4.7",
+          "input": 5.0,
+          "output": 25.0
+        },
+        {
+          "id": "anthropic/claude-opus-4.8",
+          "input": 5.0,
+          "output": 25.0
+        },
+        {
+          "id": "anthropic/claude-opus-5",
+          "input": 5.0,
+          "output": 25.0
+        },
+        {
+          "id": "anthropic/claude-opus-5.5",
+          "input": 4.0,
+          "output": 20.0
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.6",
+          "input": 3.0,
+          "output": 15.0
+        },
+        {
+          "id": "anthropic/claude-sonnet-5",
+          "input": 2.0,
+          "output": 10.0
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.5",
+          "input": 2.0,
+          "output": 10.0
+        },
+        {
+          "id": "deepseek/deepseek-chat",
+          "input": 0.22,
+          "output": 0.66
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-0731",
+          "input": 0.22,
+          "output": 0.66
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-vision-exp",
+          "input": 0.22,
+          "output": 0.66
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro-0813",
+          "input": 0.66,
+          "output": 1.98
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "input": 0.15,
+          "output": 0.6
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "input": 0.075,
+          "output": 0.3
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "input": 0.3,
+          "output": 2.5
+        },
+        {
+          "id": "google/gemini-2.5-flash-lite",
+          "input": 0.1,
+          "output": 0.4
+        },
+        {
+          "id": "google/gemini-2.5-pro",
+          "input": 2.5,
+          "output": 15.0
+        },
+        {
+          "id": "google/gemini-3-flash-preview",
+          "input": 0.5,
+          "output": 3.0
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite-preview",
+          "input": 0.25,
+          "output": 1.5
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview",
+          "input": 2.0,
+          "output": 12.0
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview-customtools",
+          "input": 4.0,
+          "output": 18.0
+        },
+        {
+          "id": "google/gemini-3.5-flash",
+          "input": 1.5,
+          "output": 9.0
+        },
+        {
+          "id": "google/gemini-3.5-flash-lite",
+          "input": 0.3,
+          "output": 2.5
+        },
+        {
+          "id": "google/gemini-3.6-flash",
+          "input": 0.75,
+          "output": 3.75
+        },
+        {
+          "id": "google/gemini-3.8-flash",
+          "input": 0.75,
+          "output": 3.75
+        },
+        {
+          "id": "google/gemini-4-argon",
+          "input": 4.0,
+          "output": 20.0
+        },
+        {
+          "id": "google/gemini-4-carbon",
+          "input": 4.0,
+          "output": 20.0
+        },
+        {
+          "id": "google/gemini-4-hydrogen",
+          "input": 1.5,
+          "output": 7.5
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it",
+          "input": 0.06,
+          "output": 0.33
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "input": 0.2,
+          "output": 1.2
+        },
+        {
+          "id": "grok/grok-4.3",
+          "input": 1.25,
+          "output": 2.5
+        },
+        {
+          "id": "grok/grok-4.5",
+          "input": 2.0,
+          "output": 6.0
+        },
+        {
+          "id": "grok/grok-4.6",
+          "input": 2.0,
+          "output": 6.0
+        },
+        {
+          "id": "grok/grok-4.7",
+          "input": 2.0,
+          "output": 6.0
+        },
+        {
+          "id": "kimi/kimi-k2.6",
+          "input": 0.95,
+          "output": 4.0
+        },
+        {
+          "id": "kimi/kimi-k2.7-code",
+          "input": 0.95,
+          "output": 4.0
+        },
+        {
+          "id": "kimi/kimi-k3",
+          "input": 3.0,
+          "output": 15.0
+        },
+        {
+          "id": "kimi/kimi-k3.1-pro",
+          "input": 2.0,
+          "output": 10.0
+        },
+        {
+          "id": "meta/muse-spark-1.1",
+          "input": 1.25,
+          "output": 4.25
+        },
+        {
+          "id": "meta/muse-spark-1.2",
+          "input": 1.25,
+          "output": 4.25
+        },
+        {
+          "id": "minimax/minimax-m2.5",
+          "input": 0.3,
+          "output": 1.2
+        },
+        {
+          "id": "minimax/minimax-m3",
+          "input": 0.3,
+          "output": 1.2
+        },
+        {
+          "id": "minimax/minimax-m3.1-flash",
+          "input": 0.15,
+          "output": 0.6
+        },
+        {
+          "id": "minimax/minimax-m4",
+          "input": 0.8,
+          "output": 3.1
+        },
+        {
+          "id": "obsidian/Qwen3.6-35B-A3B",
+          "input": 0.31,
+          "output": 4.21
+        },
+        {
+          "id": "obsidian/Qwen3.8-27B",
+          "input": 0.4,
+          "output": 4.21
+        },
+        {
+          "id": "obsidian/gemma-4-26B-A4B",
+          "input": 0.25,
+          "output": 2.9
+        },
+        {
+          "id": "openai/gpt-3.5-turbo",
+          "input": 0.5,
+          "output": 1.5
+        },
+        {
+          "id": "openai/gpt-3.5-turbo-16k",
+          "input": 3.0,
+          "output": 4.0
+        },
+        {
+          "id": "openai/gpt-4",
+          "input": 30.0,
+          "output": 60.0
+        },
+        {
+          "id": "openai/gpt-4-turbo",
+          "input": 10.0,
+          "output": 30.0
+        },
+        {
+          "id": "openai/gpt-4-turbo-2024-04-09",
+          "input": 10.0,
+          "output": 30.0
+        },
+        {
+          "id": "openai/gpt-4.1",
+          "input": 2.0,
+          "output": 8.0
+        },
+        {
+          "id": "openai/gpt-4.1-2025-04-14",
+          "input": 2.0,
+          "output": 8.0
+        },
+        {
+          "id": "openai/gpt-4.1-mini",
+          "input": 0.4,
+          "output": 1.6
+        },
+        {
+          "id": "openai/gpt-4.1-mini-2025-04-14",
+          "input": 0.4,
+          "output": 1.6
+        },
+        {
+          "id": "openai/gpt-4.1-nano",
+          "input": 0.1,
+          "output": 0.4
+        },
+        {
+          "id": "openai/gpt-4.1-nano-2025-04-14",
+          "input": 0.1,
+          "output": 0.4
+        },
+        {
+          "id": "openai/gpt-4o",
+          "input": 2.5,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-4o-2024-05-13",
+          "input": 5.0,
+          "output": 15.0
+        },
+        {
+          "id": "openai/gpt-4o-2024-08-06",
+          "input": 2.5,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-4o-2024-11-20",
+          "input": 2.5,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-4o-mini",
+          "input": 0.15,
+          "output": 0.6
+        },
+        {
+          "id": "openai/gpt-4o-mini-2024-07-18",
+          "input": 0.15,
+          "output": 0.6
+        },
+        {
+          "id": "openai/gpt-5",
+          "input": 1.25,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-5-2025-08-07",
+          "input": 1.25,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-5-mini",
+          "input": 0.25,
+          "output": 2.0
+        },
+        {
+          "id": "openai/gpt-5-mini-2025-08-07",
+          "input": 0.25,
+          "output": 2.0
+        },
+        {
+          "id": "openai/gpt-5-nano",
+          "input": 0.05,
+          "output": 0.4
+        },
+        {
+          "id": "openai/gpt-5-nano-2025-08-07",
+          "input": 0.05,
+          "output": 0.4
+        },
+        {
+          "id": "openai/gpt-5-pro",
+          "input": 15.0,
+          "output": 120.0
+        },
+        {
+          "id": "openai/gpt-5-pro-2025-10-06",
+          "input": 15.0,
+          "output": 120.0
+        },
+        {
+          "id": "openai/gpt-5.1",
+          "input": 1.25,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-5.1-2025-11-13",
+          "input": 1.25,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-5.2",
+          "input": 1.75,
+          "output": 14.0
+        },
+        {
+          "id": "openai/gpt-5.2-2025-12-11",
+          "input": 1.75,
+          "output": 14.0
+        },
+        {
+          "id": "openai/gpt-5.2-pro",
+          "input": 21.0,
+          "output": 168.0
+        },
+        {
+          "id": "openai/gpt-5.2-pro-2025-12-11",
+          "input": 21.0,
+          "output": 168.0
+        },
+        {
+          "id": "openai/gpt-5.3-codex",
+          "input": 1.75,
+          "output": 14.0
+        },
+        {
+          "id": "openai/gpt-5.4",
+          "input": 2.5,
+          "output": 15.0
+        },
+        {
+          "id": "openai/gpt-5.4-2026-03-05",
+          "input": 2.5,
+          "output": 15.0
+        },
+        {
+          "id": "openai/gpt-5.4-mini",
+          "input": 0.75,
+          "output": 4.5
+        },
+        {
+          "id": "openai/gpt-5.4-nano",
+          "input": 0.2,
+          "output": 1.25
+        },
+        {
+          "id": "openai/gpt-5.4-pro",
+          "input": 30.0,
+          "output": 180.0
+        },
+        {
+          "id": "openai/gpt-5.4-pro-2026-03-05",
+          "input": 30.0,
+          "output": 180.0
+        },
+        {
+          "id": "openai/gpt-5.6-luna",
+          "input": 0.2,
+          "output": 1.2
+        },
+        {
+          "id": "openai/gpt-5.6-sol",
+          "input": 4.0,
+          "output": 20.0
+        },
+        {
+          "id": "openai/gpt-5.6-terra",
+          "input": 2.0,
+          "output": 12.0
+        },
+        {
+          "id": "openai/gpt-6-astra",
+          "input": 10.0,
+          "output": 50.0
+        },
+        {
+          "id": "openai/gpt-6-luna",
+          "input": 0.1,
+          "output": 0.5
+        },
+        {
+          "id": "openai/gpt-6-sol",
+          "input": 2.0,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-6.1-sol",
+          "input": 2.0,
+          "output": 10.0
+        },
+        {
+          "id": "openai/gpt-6.1-terra",
+          "input": 1.0,
+          "output": 5.0
+        },
+        {
+          "id": "openai/gpt-6.2-astra",
+          "input": 8.0,
+          "output": 40.0
+        },
+        {
+          "id": "openai/gpt-6.2-sol",
+          "input": 2.0,
+          "output": 10.0
+        },
+        {
+          "id": "qwen/qwen3.5-122b-a10b",
+          "input": 0.115,
+          "output": 0.917
+        },
+        {
+          "id": "qwen/qwen3.5-27b",
+          "input": 0.086,
+          "output": 0.688
+        },
+        {
+          "id": "qwen/qwen3.5-35b-a3b",
+          "input": 0.057,
+          "output": 0.459
+        },
+        {
+          "id": "qwen/qwen3.5-397b-a17b",
+          "input": 0.172,
+          "output": 1.032
+        },
+        {
+          "id": "qwen/qwen3.5-flash",
+          "input": 0.1,
+          "output": 0.4
+        },
+        {
+          "id": "qwen/qwen3.5-flash-2026-02-23",
+          "input": 0.1,
+          "output": 0.4
+        },
+        {
+          "id": "qwen/qwen3.5-plus",
+          "input": 0.4,
+          "output": 2.4
+        },
+        {
+          "id": "qwen/qwen3.5-plus-2026-02-15",
+          "input": 0.4,
+          "output": 2.4
+        },
+        {
+          "id": "qwen/qwen3.6-35b-a3b",
+          "input": 0.248,
+          "output": 1.485
+        },
+        {
+          "id": "qwen/qwen3.6-flash",
+          "input": 0.25,
+          "output": 1.5
+        },
+        {
+          "id": "qwen/qwen3.6-flash-2026-04-16",
+          "input": 0.25,
+          "output": 1.5
+        },
+        {
+          "id": "qwen/qwen3.6-plus",
+          "input": 0.276,
+          "output": 1.651
+        },
+        {
+          "id": "qwen/qwen3.6-plus-2026-04-02",
+          "input": 0.5,
+          "output": 3.0
+        },
+        {
+          "id": "qwen/qwen3.7-flash",
+          "input": 0.03,
+          "output": 0.13
+        },
+        {
+          "id": "qwen/qwen3.7-max",
+          "input": 1.25,
+          "output": 3.75
+        },
+        {
+          "id": "qwen/qwen3.7-max-2026-05-20",
+          "input": 1.25,
+          "output": 3.75
+        },
+        {
+          "id": "qwen/qwen3.7-plus",
+          "input": 0.35,
+          "output": 1.42
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "input": 0.33,
+          "output": 2.4
+        },
+        {
+          "id": "qwen/qwen3.8-flash",
+          "input": 0.15,
+          "output": 0.47
+        },
+        {
+          "id": "qwen/qwen3.8-max",
+          "input": 2.0,
+          "output": 6.0
+        },
+        {
+          "id": "qwen/qwen3.8-max-0902",
+          "input": 2.0,
+          "output": 6.0
+        },
+        {
+          "id": "qwen/qwen4-max",
+          "input": 1.5,
+          "output": 4.5
+        },
+        {
+          "id": "tencent/hy3",
+          "input": 0.18,
+          "output": 0.59
+        },
+        {
+          "id": "tencent/hy4",
+          "input": 0.834,
+          "output": 2.501
+        },
+        {
+          "id": "tencent/hy4-flash",
+          "input": 0.07,
+          "output": 0.281
+        },
+        {
+          "id": "tencent/hy4-preview",
+          "input": 0.834,
+          "output": 2.501
+        },
+        {
+          "id": "thinkingmachines/inkling-2-mini",
+          "input": 0.075,
+          "output": 0.3
+        },
+        {
+          "id": "xiaomi/mimo-v2.6-flash",
+          "input": 0.14,
+          "output": 0.28
+        },
+        {
+          "id": "xiaomi/mimo-v2.6-pro",
+          "input": 0.435,
+          "output": 0.87
+        },
+        {
+          "id": "z-ai/glm-4.7",
+          "input": 0.6,
+          "output": 2.2
+        },
+        {
+          "id": "z-ai/glm-5",
+          "input": 1.0,
+          "output": 3.2
+        },
+        {
+          "id": "z-ai/glm-5.1",
+          "input": 1.4,
+          "output": 4.4
+        },
+        {
+          "id": "z-ai/glm-5.2",
+          "input": 1.4,
+          "output": 4.4
+        },
+        {
+          "id": "z-ai/glm-5.3",
+          "input": 1.4,
+          "output": 4.4
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "input": 0.15,
+          "output": 0.5
+        },
+        {
+          "id": "z-ai/glm-5.4",
+          "input": 1.4,
+          "output": 4.4
+        }
+      ]
+    },
+    {
       "name": "Private Inference",
       "baseUrl": "https://privateinference.gg/v1",
       "modelsUrl": "https://privateinference.gg/v1/models",
@@ -6985,7 +8232,10 @@
         {
           "id": "huihui-ai/qwen3.8-27b-abliterated",
           "input": 0.14,
-          "output": 2.15
+          "output": 2.15,
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "meta/muse-glimmer-30b",
@@ -7146,13 +8396,19 @@
           "id": "abliteration-abliterated-model-large-flash",
           "input": 1.25,
           "output": 2.5,
-          "privacyMode": "private"
+          "privacyMode": "private",
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "abliteration-abliterated-model-large-v2",
           "input": 3.0,
           "output": 5.0,
-          "privacyMode": "private"
+          "privacyMode": "private",
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "aion-labs-aion-3-0",
@@ -7302,13 +8558,19 @@
           "id": "deepseek-v4-1-flash-1017-uncensored",
           "input": 0.33,
           "output": 1.32,
-          "privacyMode": "private"
+          "privacyMode": "private",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek-v4-1-flash-uncensored",
           "input": 0.33,
           "output": 1.32,
-          "privacyMode": "private"
+          "privacyMode": "private",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "deepseek-v4-flash",
@@ -7350,13 +8612,19 @@
           "id": "e2ee-deepseek-v4-1-flash-1017-abliterated",
           "input": 0.375,
           "output": 1.5,
-          "privacyMode": "E2EE"
+          "privacyMode": "E2EE",
+          "labels": [
+            "abliterated"
+          ]
         },
         {
           "id": "e2ee-gemma-4-26b-a4b-uncensored-p",
           "input": 0.19,
           "output": 0.88,
-          "privacyMode": "E2EE"
+          "privacyMode": "E2EE",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "e2ee-glm-5-3-flash",
@@ -7470,7 +8738,10 @@
           "id": "glm-5-3-flash-uncensored",
           "input": 0.165,
           "output": 0.55,
-          "privacyMode": "private"
+          "privacyMode": "private",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "google-gemma-3-27b-it",
@@ -7914,13 +9185,19 @@
           "id": "venice-uncensored-1-2",
           "input": 0.2,
           "output": 0.9,
-          "privacyMode": "private"
+          "privacyMode": "private",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "venice-uncensored-role-play",
           "input": 0.5,
           "output": 2.0,
-          "privacyMode": "private"
+          "privacyMode": "private",
+          "labels": [
+            "uncensored"
+          ]
         },
         {
           "id": "xiaomi-mimo-v2-6-flash",
@@ -7972,5 +9249,6 @@
         }
       ]
     }
-  ]
+  ],
+  "labelNote": "Labels reflect model IDs, catalog categories and provider descriptions. Labels can overlap. Missing labels mean unknown behavior."
 }
