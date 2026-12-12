@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model torrents · Molon Lab AI</title>
+  <meta name="description" content="Search open-weight model torrents by name, license, source and reported seed count. Download the Molon Lab AI snapshot as JSON.">
+  <link rel="stylesheet" href="catalog.css">
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">MOLON LAB AI</a>
+    <a href="snapshot.json" download="molon-torrents-2026-12-11.json">Download JSON ↓</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Model torrents</h1>
+      <p>Open weights · Snapshot of December 11, 2026</p>
+    </div>
+    <section aria-label="Reported seed counts">
+      <div id="summary">
+        <button data-filter="all" aria-pressed="true">All torrents <b>12,201</b></button>
+        <button data-filter="seeded" aria-pressed="false">With seeds <b>5,891</b></button>
+        <button data-filter="zero" aria-pressed="false">Zero seeds <b>5,104</b></button>
+        <button data-filter="unknown" aria-pressed="false">Unreported <b>1,206</b></button>
+      </div>
+      <p>Seed counts reflect observations from November 13–21, 2026. Current availability may differ.</p>
+      <details>
+        <summary>Sources and verification</summary>
+        <p>Each row represents one BitTorrent v1 infohash. A model can have several torrents, including different revisions or quantizations. Sizes and licenses come from the source listings. Family labels use source metadata and model names. Task and format labels use source tags, file names and catalog metadata. These are browsing aids and may be incomplete.</p>
+        <ul>
+          <li><a href="https://smuggingface.live/stats">SmuggingFace</a> supplied 11,002 magnets and all reported seed counts. We checked its <a href="https://smuggingface.live/torrent-catalog.manifest.json">shard checksums</a>.</li>
+          <li><a href="https://aiseedbank.org/models/">AI Seedbank</a> supplied 1,081 magnets. We checked its <a href="https://aiseedbank.org/verify/">signed manifest</a>. The upstream match filter selects 973 entries for which Seedbank reports a full match.</li>
+          <li><a href="https://llmtorrents.com/open-data">LLM Torrents</a> supplied 118 magnets from its July 17 export. We checked the export’s SHA-256. The JSON includes its per-file hashes.</li>
+        </ul>
+        <p>Molon Lab checked catalog metadata only. We haven’t downloaded the weights or measured the swarms. Check the source and license before sharing. Opening a magnet uses your BitTorrent client.</p>
+      </details>
+    </section>
+    <div class="controls">
+      <input type="search" id="query" placeholder="Search this snapshot, e.g. qwen 27b gguf" aria-label="Search torrents">
+      <select id="family" aria-label="Model family"><option value="">All families</option></select>
+      <select id="task" aria-label="Task"><option value="">All tasks</option></select>
+      <select id="format" aria-label="Format"><option value="">All formats</option></select>
+      <input id="publisher" type="search" list="publishers" placeholder="Publisher" aria-label="Filter by publisher">
+      <datalist id="publishers"></datalist>
+      <select id="source" aria-label="Source">
+        <option value="">All sources</option>
+        <option>SmuggingFace</option>
+        <option>AI Seedbank</option>
+        <option>LLM Torrents</option>
+        <option value="matched">Seedbank upstream match</option>
+      </select>
+      <select id="license" aria-label="License"><option value="">All licenses</option></select>
+      <select id="sort" aria-label="Sort results">
+        <option value="seeds">Most seeds</option>
+        <option value="fewest">Fewest seeds</option>
+        <option value="small">Smallest first</option>
+        <option value="large">Largest first</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="line">
+      <span role="status" id="status">Loading snapshot…</span>
+      <button id="reset">Reset filters</button>
+    </div>
+    <noscript>Enable JavaScript to search, or download the JSON above.</noscript>
+    <div class="grid headings" aria-hidden="true">
+      <span>Model / Publisher</span><span>Size</span><span>Seeds</span><span>License</span><span>Links</span>
+    </div>
+    <div id="results"></div>
+    <nav aria-label="Pages" hidden>
+      <button id="prev">← Previous</button>
+      <span id="page"></span>
+      <button id="next">Next →</button>
+    </nav>
+  </main>
+</body>
+</html>
