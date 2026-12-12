@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Inference providers · Molon Lab AI</title>
+  <meta name="description" content="Find OpenAI-compatible chat APIs by model, payment method and prompt handling. Compare published token prices and account requirements.">
+  <link rel="stylesheet" href="providers.css">
+  <script src="providers.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">molon lab ai</a>
+    <nav aria-label="Directory links">
+      <a href="/weights/torrents/">model torrents</a>
+      <a href="providers.json" download="molon-providers.json">download json ↓</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>INFERENCE PROVIDERS</h1>
+      <span>openai-compatible chat · december 11, 2026</span>
+    </div>
+    <p class="access-note">Use an API key linked to your account or pay directly from your wallet with x402. Depending on the provider, you can prepay for credits or pay per request.</p>
+    <form id="filters" role="search">
+      <input type="search" id="query" aria-label="Search by provider or model" autocomplete="off"
+             placeholder="find a provider or model, e.g. gpt-oss-120b">
+      <select id="access" aria-label="Access method">
+        <option value="">all access methods</option>
+        <option value="wallet">no account · wallet</option>
+        <option value="x402 per call">x402 per call</option>
+        <option value="x402 prepaid">x402 prepaid</option>
+        <option value="API key">api key</option>
+      </select>
+      <select id="feature" aria-label="Provider feature">
+        <option value="">all features</option>
+        <option value="free route">free route</option>
+        <option value="attestation option">hardware attestation</option>
+        <option value="retention controls">retention controls</option>
+        <option value="streaming">streaming</option>
+      </select>
+      <button type="reset">reset</button>
+    </form>
+    <div class="context">
+      <span id="status" role="status">loading provider list…</span>
+      <details class="method">
+        <summary>how to read this list</summary>
+        <p>Search runs in this browser. The directory loads one local snapshot and makes no calls to providers. Select a provider to see its base URL, model IDs, limits and sources.</p>
+        <p>Each entry describes one access method. A free route may require a key. Wallet routes need x402 support in your client. A wallet address can link payments, even without an account.</p>
+        <p>We requested each model list without credentials. A 200 means the catalog responded. For 401 responses we used examples from the docs. We did not send prompts, test payments, measure uptime or audit privacy claims.</p>
+        <p>Prompt handling comes from the providers. Features can depend on the model, client and route. Hardware attestation lets a client check the computing environment. Zero data retention (ZDR) concerns storage after processing.</p>
+        <p>Prices are published USD per million input and output tokens. A dash means no comparable price. Rates can change with routing, caching and minimum charges. Check the quote before paying.</p>
+      </details>
+    </div>
+    <noscript>Enable JavaScript to filter providers or download the JSON above.</noscript>
+    <div class="columns headings" aria-hidden="true">
+      <span>provider</span><span>access</span><span>prompt handling · provider claims</span>
+      <span>model · $ per 1m in / out</span>
+    </div>
+    <div id="providers"></div>
+  </main>
+  <template id="entry">
+    <details class="provider">
+      <summary class="columns">
+        <span class="identity"><strong></strong><small class="count"></small></span>
+        <span class="access"><span></span><small></small></span>
+        <span class="handling"></span>
+        <span class="example"><code></code><small></small></span>
+      </summary>
+      <div class="expanded">
+        <div class="facts">
+          <div class="endpoint"><code></code><button type="button">copy base url</button></div>
+          <p class="terms"></p>
+          <p class="price-note"></p>
+          <p class="check"></p>
+          <div class="links"></div>
+        </div>
+        <div class="catalog">
+          <div class="model-row labels"><span>model id · select to copy</span><span>$ in</span><span>$ out</span></div>
+          <div class="models"></div>
+          <div class="pagination">
+            <button type="button" class="prev">← prev</button>
+            <span></span>
+            <button type="button" class="next">next →</button>
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+  <output id="feedback" role="status"></output>
+</body>
+</html>

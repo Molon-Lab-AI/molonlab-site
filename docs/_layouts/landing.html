@@ -16,11 +16,16 @@
     }
 
     main p { margin: 0; text-align: center; }
-    main a {
-      display: inline-block;
+    main p + p {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .75rem 1.5rem;
       margin: 1rem 0;
-      color: #bafa83;
-      font: 16px Arial, sans-serif;
+    }
+    main a {
+      color: #b7baba;
+      font: 14px Arial, sans-serif;
       text-underline-offset: 4px;
     }
 
